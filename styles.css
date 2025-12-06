@@ -1,0 +1,322 @@
+/* -------------------------------------------------------------------------- */
+/* Variables y Reset */
+/* -------------------------------------------------------------------------- */
+:root {
+    --color-primary: #5D4037; /* Café oscuro */
+    --color-secondary: #FFFFFF; /* Blanco */
+    --color-accent: #212121; /* Negro/Gris muy oscuro */
+    --color-light-bg: #F5F5F5; /* Fondo claro */
+    --font-sans: 'Arial', 'Helvetica', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    color: var(--color-accent);
+    background-color: var(--color-secondary);
+}
+
+/* Contenedor principal para centrar el contenido y limitar el ancho */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Header y Navegación */
+/* -------------------------------------------------------------------------- */
+.header {
+    background-color: var(--color-primary);
+    padding: 1rem 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo a {
+    color: var(--color-secondary);
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav a {
+    color: var(--color-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav a:hover, .nav a.active {
+    color: #FFC107; /* Un toque de amarillo o crema para acento */
+}
+
+/* -------------------------------------------------------------------------- */
+/* Botones */
+/* -------------------------------------------------------------------------- */
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--color-accent);
+    color: var(--color-secondary);
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.1s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-secondary);
+}
+
+.btn:hover {
+    background-color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.btn-primary:hover {
+    background-color: #795548;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Secciones de Contenido */
+/* -------------------------------------------------------------------------- */
+h1 { font-size: 2.5rem; font-weight: 700; color: var(--color-primary); margin-bottom: 1rem; }
+h2 { font-size: 2rem; font-weight: 600; color: var(--color-accent); margin-top: 2rem; margin-bottom: 1rem; }
+h3 { font-size: 1.5rem; font-weight: 600; color: var(--color-primary); margin-bottom: 0.5rem; }
+p { margin-bottom: 1rem; }
+
+.section-padding {
+    padding: 3rem 0;
+}
+
+/* Estilo para las tarjetas en acciones.html */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.card {
+    background-color: var(--color-light-bg);
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.card i {
+    font-size: 3rem;
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+}
+
+/* Banner de la página de inicio */
+.hero-banner {
+	background-image: url(coffeee.jpg);
+	background-size: cover;
+	background-position: center;
+	height: 400px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	color: var(--color-secondary);
+	text-align: center;
+	position: relative;
+	border-radius: 12px;
+	overflow: hidden;
+}
+
+.hero-overlay {
+    background-color: rgba(0, 0, 0, 0.4);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.hero-overlay h1 {
+    color: var(--color-secondary);
+    font-size: 3.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Estilo para imágenes de contenido */
+.content-image {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    border-radius: 12px;
+    margin: 1.5rem 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Diseño de dos columnas para sobre.html */
+.two-col-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    align-items: flex-start;
+}
+
+@media (min-width: 768px) {
+    .two-col-layout {
+        flex-direction: row;
+    }
+    .layout-text {
+        flex: 2;
+    }
+    .layout-image {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Formulario de Contacto */
+/* -------------------------------------------------------------------------- */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    margin-top: 2rem;
+}
+
+@media (min-width: 768px) {
+    .contact-grid {
+        grid-template-columns: 2fr 1fr;
+    }
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: var(--font-sans);
+    resize: vertical;
+}
+
+.social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.social-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--color-accent);
+    text-decoration: none;
+}
+
+.social-item i {
+    font-size: 2.5rem;
+    width: 2.5rem; /* Asegura un tamaño consistente */
+    text-align: center;
+    color: var(--color-primary);
+    transition: color 0.3s ease;
+}
+
+.social-item:hover i {
+    color: var(--color-accent);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Footer */
+/* -------------------------------------------------------------------------- */
+.footer {
+    background-color: var(--color-accent);
+    color: var(--color-secondary);
+    padding: 2rem 0;
+    text-align: center;
+    margin-top: 3rem;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.footer-social a {
+    color: var(--color-secondary);
+    font-size: 1.8rem;
+    margin: 0 0.8rem;
+    transition: color 0.3s ease;
+}
+
+.footer-social a:hover {
+    color: var(--color-primary);
+}
+
+.footer p {
+    margin-bottom: 0;
+    font-size: 0.9rem;
+}
+
+/* Adaptabilidad */
+@media (max-width: 600px) {
+    .nav ul {
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+    .nav-content {
+        flex-direction: column;
+    }
+    .hero-overlay h1 {
+        font-size: 2.5rem;
+    }
+}
